@@ -4,7 +4,7 @@
 
 IronSleuth is an experimental, open-source project I'm building to learn by doing: Python development, software design, Android application internals, static analysis, and security engineering. The long-term ambition is to grow it into a useful tool for inspecting Android application packages (APKs), collecting technical evidence, and producing clear reports.
 
-> **Project status:** Early learning and development. The repository currently contains planning documents and a starter scaffold. Functional APK analysis has not been implemented yet. Interfaces, dependencies, and architecture may change as the project develops.
+> **Project status:** Early learning and development. The initial repository foundation is in place, and the first APK-ingestion workflow is being implemented. IronSleuth is not a production-ready analysis tool.
 
 ## Why build it?
 
@@ -28,7 +28,7 @@ If development goes well, IronSleuth may eventually support:
 - Exportable TXT, JSON, and HTML reports.
 - Optional AI-assisted interpretation that is clearly separated from observed evidence.
 
-These are goals, not features that are available today.
+These are goals, not features that are all available today.
 
 ## What it is not
 
@@ -38,36 +38,32 @@ IronSleuth is not currently an antivirus, a malware-verdict engine, an exploit g
 
 This is a learning project, so the implementation will grow incrementally. Important choices will be explored, compared, and documented as the project evolves. AI coding tools may help with focused implementation tasks, but generated code must be reviewed, understood, and tested before it is accepted.
 
-The current plan is to use:
+The initial implementation uses:
 
 - **Python** for the CLI and analysis logic.
-- **Typer** as a candidate for the CLI framework.
-- **Androguard** for Android and DEX inspection where it fits.
-- **JADX** for Java-like source decompilation when needed.
-- **Apktool** for resource decoding when useful.
+- **Python's standard library** for initial file handling, hashing, ZIP inspection, and argument parsing.
 - **pytest** and **Ruff** for tests and code quality.
 - **SQLite** as a possible lightweight store for persistent analysis metadata once the basic ingestion workflow is working.
 
-These are planned or candidate technologies, not all installed dependencies. Choices can change when we understand the requirements better.
+Other tools such as Androguard, JADX, and Apktool may be evaluated when later milestones require them. They are not dependencies of the initial ingestion workflow.
 
-## Intended CLI direction
+## Current command
 
-The command interface is still to be implemented. Possible future commands include:
+After installing the project in editable mode, the initial command is:
 
 ```bash
+pip install -e ".[dev]"
 ironsleuth info sample.apk
-ironsleuth analyze sample.apk --output report.json
-ironsleuth decompile sample.apk --output-dir ./decompiled
 ```
 
-The initial implementation will be much smaller: accept an APK, validate the input, calculate its SHA-256 hash, inspect its archive structure, and return basic structured information.
+The `info` command is intended to validate the input, calculate its SHA-256 digest, inspect ZIP archive metadata, and print a JSON summary. It does not decompile or execute the APK.
 
 ## Development roadmap
 
 1. [x] Establish project identity and initial scope.
 2. [x] Draft initial architecture and security principles.
 3. [x] Select the MIT licence.
-4. [ ] Create the public repository and make the initial commit.
+4. [x] Create the public repository and make the initial commit.
 5. [ ] **M1 — APK ingestion:** input validation, hashing, and bounded archive inspection.
 6. [ ] **M2 — Manifest analysis:** package metadata, permissions, and components.
 7. [ ] **M3 — Static analysis:** selected DEX, resource, and network-indicator extraction.
@@ -80,6 +76,8 @@ The roadmap is provisional. Each milestone should be small enough to understand,
 ## Security
 
 APK files and everything derived from them are untrusted input. Static analysis must not execute an APK or automatically contact URLs found inside it. Read [SECURITY.md](SECURITY.md) before contributing or running analysis experiments.
+
+The initial archive inspector reads ZIP central-directory metadata and does not extract or decompress archive members. It applies limits to input size, entry count, and declared uncompressed sizes. These checks are an initial safeguard, not a complete sandbox or a guarantee that hostile parser inputs are harmless.
 
 ## Contributing
 
