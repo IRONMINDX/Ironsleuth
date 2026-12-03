@@ -42,6 +42,7 @@ The initial implementation uses:
 
 - **Python** for the CLI and analysis logic.
 - **Python's standard library** for initial file handling, hashing, ZIP inspection, and argument parsing.
+- **Androguard 4.1.x** for the initial Android manifest decoding adapter. The adapter is isolated under `ironsleuth.parsers` and is not yet used by the M1 `info` command.
 - **pytest** and **Ruff** for tests and code quality.
 - **SQLite** as a possible lightweight store for persistent analysis metadata once the basic ingestion workflow is working.
 
@@ -57,6 +58,10 @@ ironsleuth info sample.apk
 ```
 
 The `info` command is intended to validate the input, calculate its SHA-256 digest, inspect ZIP archive metadata, and print a JSON summary. It does not decompile or execute the APK.
+
+The M2.1 parser experiment exposes `decode_android_manifest(Path)` in
+`ironsleuth.parsers.manifest`. It returns decoded XML text and wraps Androguard
+parser failures in `ManifestParsingError`; it does not perform manifest analysis.
 
 ## Development roadmap
 
