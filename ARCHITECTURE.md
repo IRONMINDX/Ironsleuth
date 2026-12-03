@@ -44,7 +44,7 @@ Return results / export report
       +---- Optional persistent history (later; SQLite candidate)
 ```
 
-The initial M1 milestone stops at safe input validation, hashing, bounded archive inspection, and basic structured output. Manifest parsing, DEX analysis, decompilation, databases, and AI are later work.
+The initial M1 milestone stops at safe input validation, hashing, bounded archive inspection, and basic structured output. M2.1 adds an isolated Androguard adapter that can decode manifest XML text; it does not yet extract manifest attributes or connect to the M1 CLI. DEX analysis, decompilation, databases, and AI remain later work.
 
 ## 3. Proposed package layout
 
@@ -76,7 +76,7 @@ Validate the input file, calculate its SHA-256 digest, inspect the archive safel
 
 ### Parsers
 
-Read specific APK structures and convert them into structured data. A parser reports what it observed; it does not decide that an app is malicious.
+Read specific APK structures and convert them into IronSleuth-owned values. Third-party parser objects should remain inside the adapter boundary. A parser reports what it observed; it does not decide that an app is malicious.
 
 ### Analyzers
 
@@ -165,7 +165,7 @@ JADX and Apktool are external tools, not Python libraries embedded in the analys
 - Capture exit status and useful error information.
 - Never execute the APK itself.
 
-Androguard is a candidate Python dependency for supported Android and DEX parsing tasks. Add it only when a milestone requires it and its capabilities have been evaluated.
+Androguard 4.1.x is a runtime dependency for the M2.1 manifest decoding adapter. The adapter uses its `APK` parser with manifest analysis enabled and accesses the decoded Android manifest through the documented AXML interface. Keep Androguard-specific types inside `ironsleuth.parsers`; expand this integration only when a later milestone requires a specific analysis feature.
 
 ## 8. Conceptual finding structure
 

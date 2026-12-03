@@ -8,6 +8,9 @@ version = "0.1.0"
 description = "Open-source Android application intelligence and analysis"
 readme = "README.md"
 requires-python = ">=3.11"
+dependencies = [
+    "androguard>=4.1.4,<4.2",
+]
 license = { file = "LICENSE" }
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
@@ -19,6 +22,8 @@ classifiers = [
     "Topic :: Security",
 ]
 
+[project.scripts]
+ironsleuth = "ironsleuth.cli.main:main"
 
 [project.optional-dependencies]
 dev = [
