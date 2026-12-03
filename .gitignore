@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Test and coverage
+.coverage
+htmlcov/
+
+# Analysis artifacts and samples
+*.apk
+*.aab
+reports/
+samples/
+workspaces/
+*.log
