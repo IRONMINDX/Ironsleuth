@@ -44,7 +44,7 @@ Return results / export report
       +---- Optional persistent history (later; SQLite candidate)
 ```
 
-The initial M1 milestone stops at safe input validation, hashing, bounded archive inspection, and basic structured output. M2.1 adds an isolated Androguard adapter that can decode manifest XML text; it does not yet extract manifest attributes or connect to the M1 CLI. DEX analysis, decompilation, databases, and AI remain later work.
+The initial M1 milestone stops at safe input validation, hashing, bounded archive inspection, and basic structured output. M2.1 adds an isolated Androguard adapter that can decode manifest XML text. M2.2 adds a standard-library XML parser and `AppMetadata` model for basic package, version, and SDK declarations; it does not connect to the M1 CLI. DEX analysis, decompilation, databases, and AI remain later work.
 
 ## 3. Proposed package layout
 

@@ -63,6 +63,10 @@ The M2.1 parser experiment exposes `decode_android_manifest(Path)` in
 `ironsleuth.parsers.manifest`. It returns decoded XML text and wraps Androguard
 parser failures in `ManifestParsingError`; it does not perform manifest analysis.
 
+The M2.2 metadata parser exposes `extract_app_metadata(str)` in
+`ironsleuth.parsers.metadata`. It returns an `AppMetadata` value containing
+basic package, version, and SDK declarations from the decoded XML.
+
 ## Development roadmap
 
 1. [x] Establish project identity and initial scope.
