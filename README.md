@@ -73,7 +73,7 @@ basic package, version, and SDK declarations from the decoded XML.
 2. [x] Draft initial architecture and security principles.
 3. [x] Select the MIT licence.
 4. [x] Create the public repository and make the initial commit.
-5. [ ] **M1 — APK ingestion:** input validation, hashing, and bounded archive inspection.
+5. [x] **M1 — APK ingestion:** input validation, hashing, and bounded archive inspection.
 6. [ ] **M2 — Manifest analysis:** package metadata, permissions, and components.
 7. [ ] **M3 — Static analysis:** selected DEX, resource, and network-indicator extraction.
 8. [ ] **M4 — Evidence handling:** normalized observations, provenance, and correlation.
