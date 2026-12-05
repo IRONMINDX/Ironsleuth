@@ -67,6 +67,10 @@ The M2.2 metadata parser exposes `extract_app_metadata(str)` in
 `ironsleuth.parsers.metadata`. It returns an `AppMetadata` value containing
 basic package, version, and SDK declarations from the decoded XML.
 
+M2.3 also preserves requested permission declarations in `AppMetadata`. These
+are manifest declarations only; they do not prove that a permission was
+granted or used at runtime.
+
 ## Development roadmap
 
 1. [x] Establish project identity and initial scope.

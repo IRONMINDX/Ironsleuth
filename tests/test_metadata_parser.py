@@ -22,6 +22,7 @@ def test_extract_app_metadata_reads_complete_manifest() -> None:
         min_sdk="24",
         target_sdk="35",
         compile_sdk="35",
+        requested_permissions=[],
     )
 
 

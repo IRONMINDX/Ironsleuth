@@ -3,6 +3,7 @@
 from xml.etree import ElementTree
 
 from ironsleuth.models import AppMetadata
+from ironsleuth.parsers.permissions import PermissionParsingError, extract_permissions
 
 ANDROID_NAMESPACE = "http://schemas.android.com/apk/res/android"
 ANDROID_ATTRIBUTE = f"{{{ANDROID_NAMESPACE}}}"
@@ -33,6 +34,10 @@ def extract_app_metadata(manifest_xml: str) -> AppMetadata:
     if len(uses_sdk_elements) > 1:
         raise MetadataParsingError("Manifest contains duplicate uses-sdk elements")
     uses_sdk = uses_sdk_elements[0] if uses_sdk_elements else None
+    try:
+        requested_permissions = extract_permissions(root)
+    except PermissionParsingError as exc:
+        raise MetadataParsingError(str(exc)) from exc
 
     return AppMetadata(
         package_name=package_name,
@@ -41,6 +46,7 @@ def extract_app_metadata(manifest_xml: str) -> AppMetadata:
         min_sdk=_sdk_attribute(uses_sdk, "minSdkVersion"),
         target_sdk=_sdk_attribute(uses_sdk, "targetSdkVersion"),
         compile_sdk=root.attrib.get(_android_attribute("compileSdkVersion")),
+        requested_permissions=requested_permissions,
     )
 
 
